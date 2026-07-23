@@ -1,7 +1,7 @@
 // Wifi and server, make sure to edit the ""
-static constexpr const char* WIFI_SSID = "";
-static constexpr const char* WIFI_PASS = "";
-static constexpr const char* SERVER = "";
+static constexpr const char* WIFI_SSID = "YOUR_WIFI_NAME";
+static constexpr const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";
+static constexpr const char* SERVER = "https://xxxx-xx-xx-xx.ngrok-free.app"; // Your ngrok base URL (no trailing slash)
 static constexpr const char* API_SEND_PATH = "/api/send";
 static constexpr const char* CHAT_NAME = "";
 static constexpr const char* HTTP_USERNAME = "";
@@ -244,6 +244,7 @@ String makePostRequest(const String& path, const String& text, bool includeChatN
   http.begin(client, fullUrl);
   http.addHeader("Content-Type", "application/json");
   http.addHeader("X-API-Key", API_KEY); // Send secret API Key header
+  http.addHeader("ngrok-skip-browser-warning", "true"); // Bypasses ngrok free-tier landing page
 
   if (strlen(HTTP_USERNAME) > 0 && strlen(HTTP_PASSWORD) > 0) {
     http.setAuthorization(HTTP_USERNAME, HTTP_PASSWORD);
